@@ -2,14 +2,26 @@
   "autos": [
     {
       "id": "fael-fiat-bravo-2013",
-      "nombre": "Fiat Bravo 1.8 Dualogic",
+      "nombre": "Fiat Bravo 1.8 Dualogic — Fael",
       "marca": "Fiat",
       "anio": 2013,
       "autor": "Fael",
       "licencia": "Uso privado",
-      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_LiteDash_v2.zip",
-      "bytes": 255055,
-      "sha256": "7c6251ccc5e4de19c34a92393f3365b881c05286cebb176c495332b724ab1b1c",
+      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_LiteDash_v3_transparente.zip",
+      "bytes": 4239493,
+      "sha256": "a9764b9232c2a55351dbf49e557b82419a4f0dd9a96d979bc76308897b765b2c",
+      "miniatura": ""
+    },
+    {
+      "id": "fael-fiat-bravo-2013-show",
+      "nombre": "Fiat Bravo Rebaixado — Show",
+      "marca": "Fiat",
+      "anio": 2013,
+      "autor": "Fael",
+      "licencia": "Uso privado",
+      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_2_LiteDash.zip",
+      "bytes": 1179290,
+      "sha256": "815db35e104f56af980ca1ae6359f60e8fbfe002cb806358440bef50120cad0c",
       "miniatura": ""
     }
   ]
