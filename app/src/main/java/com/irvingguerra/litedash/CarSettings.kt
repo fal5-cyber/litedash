@@ -324,8 +324,13 @@ private fun DownloadedModels(prefs: Preferences, cars: CarRepository, catalog: L
     val c = LocalColors.current
     val installed = cars.installed
     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        ModelCard(stringResource(R.string.model_generic), selected = prefs.carModel == null, onClick = { prefs.carModel = null }) { m ->
-            CarDrawing(prefs.carColor, m)
+        ModelCard("Fiat Bravo", selected = prefs.carModel == null, onClick = { prefs.carModel = null }) { m ->
+            Image(
+                painter = painterResource(R.drawable.bravo),
+                contentDescription = "Fiat Bravo",
+                modifier = m,
+                contentScale = ContentScale.Fit,
+            )
         }
         for (p in installed) {
             ModelCard("${p.make} ${p.name}", selected = prefs.carModel == p.id, onClick = { prefs.carModel = p.id }) { m ->
