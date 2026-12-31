@@ -1,6 +1,7 @@
 package com.irvingguerra.litedash
 
 import android.text.format.Formatter
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -31,7 +32,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -89,8 +92,10 @@ fun HomeCar(
             color = color,
             onClick = onClick,
             modifier = Modifier.fillMaxSize().padding(bottom = room),
-            drawing = pkg?.let { p ->
-                { m -> CarTurntable(d.cars, p, d.prefs.carPaint, m, d.prefs.carAngle, { d.prefs.carAngle = it }, onReady, wheels, spin, d.prefs.carStageLook) }
+            drawing = if (pkg != null) {
+                { m -> CarTurntable(d.cars, pkg, d.prefs.carPaint, m, d.prefs.carAngle, { d.prefs.carAngle = it }, onReady, wheels, spin, d.prefs.carStageLook) }
+            } else {
+                { m -> Image(painter = painterResource(R.drawable.bravo), contentDescription = "Fiat Bravo", modifier = m, contentScale = ContentScale.Fit) }
             },
             hasFloor = pkg?.hasFloor == true,
         )
