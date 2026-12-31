@@ -1,5 +1,5 @@
 name: CI
-# Solo en pull requests o a mano.
+# Compilar la rama personalizada del Fiat Bravo al recibir cambios.
 on:
   pull_request:
   push:
