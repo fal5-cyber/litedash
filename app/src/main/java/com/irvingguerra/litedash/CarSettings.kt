@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -188,7 +189,12 @@ private fun CarPicture(prefs: Preferences, cars: CarRepository, pkg: CarPackage?
         if (pkg != null) {
             CarTurntable(cars, pkg, prefs.carPaint, Modifier.fillMaxWidth().fillMaxHeight(0.72f), prefs.carAngle, { prefs.carAngle = it }, stage = prefs.carStageLook)
         } else {
-            CarDrawing(prefs.carColor, Modifier.fillMaxWidth().align(Alignment.Center))
+            Image(
+                painter = painterResource(R.drawable.bravo),
+                contentDescription = "Fiat Bravo",
+                modifier = Modifier.fillMaxWidth().align(Alignment.Center),
+                contentScale = ContentScale.Fit,
+            )
         }
     }
 }
