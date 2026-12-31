@@ -7,21 +7,9 @@
       "anio": 2013,
       "autor": "Fael",
       "licencia": "Uso privado",
-      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_LiteDash_v3_transparente.1.zip",
-      "bytes": 4525472,
-      "sha256": "611fa819ebf59dd226115bcbd22db4b6bfcbce03d4822e5a7ca05d07fd0cec9f",
-      "miniatura": ""
-    },
-    {
-      "id": "fael-fiat-bravo-2013-show",
-      "nombre": "Fiat Bravo Rebaixado — Show",
-      "marca": "Fiat",
-      "anio": 2013,
-      "autor": "Fael",
-      "licencia": "Uso privado",
-      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_2_LiteDash.1.zip",
-      "bytes": 5180957,
-      "sha256": "3a0556e0174de22bf99d4f24a09f814126e5d818b90e6cdcba2989e8771cbfa3",
+      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_LiteDash_TRANSPARENTE_FINAL.zip",
+      "bytes": 6355758,
+      "sha256": "fa424fcb834d47cc26c9317b251b53faf79435af5e4ffdf289d4197d5748b98f",
       "miniatura": ""
     }
   ]
