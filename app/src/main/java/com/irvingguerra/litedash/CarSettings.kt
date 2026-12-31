@@ -187,7 +187,7 @@ internal fun CarSettings(d: Dependencies) {
 private fun CarPicture(prefs: Preferences, cars: CarRepository, pkg: CarPackage?, modifier: Modifier) {
     Box(modifier) {
         if (pkg != null) {
-            CarTurntable(cars, pkg, prefs.carPaint, Modifier.fillMaxWidth().fillMaxHeight(0.72f), prefs.carAngle, { prefs.carAngle = it }, stage = prefs.carStageLook)
+            CarTurntable(cars, pkg, prefs.carPaint, Modifier.fillMaxSize(), prefs.carAngle, { prefs.carAngle = it }, stage = prefs.carStageLook)
         } else {
             Image(
                 painter = painterResource(R.drawable.bravo),
