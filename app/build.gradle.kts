@@ -42,7 +42,7 @@ fun signingValue(key: String, env: String): String? = signing.getProperty(key) ?
 // Publicado en el release "catalogo" (prerelease). Para probar uno local en el
 // emulador: ./gradlew ... -Pcatalog=http://10.0.2.2:8765/catalogo.json
 val CATALOG_URL = (findProperty("catalog") as String?)
-    ?: "https://github.com/IrvingGuerra/litedash/releases/download/catalogo/catalogo.json"
+    ?: "https://github.com/fal5-cyber/litedash/releases/download/catalogo/catalogo.json"
 // Idiomas descargables (lista + paquetes, ver tools/lang.py). Para probar uno local en el emulador (solo debug deja http):
 // ./gradlew ... -Planguages=http://10.0.2.2:8765/
 val LANGUAGES_URL = (findProperty("languages") as String?) ?: "https://litedash.dev/lang/"
@@ -95,7 +95,7 @@ android {
         create("github") {
             dimension = "channel"
             buildConfigField("String", "CHANNEL", "\"github\"")
-            buildConfigField("String", "UPDATES_URL", "\"https://api.github.com/repos/IrvingGuerra/litedash/releases?per_page=20\"")
+            buildConfigField("String", "UPDATES_URL", "\"https://api.github.com/repos/fal5-cyber/litedash/releases?per_page=20\"")
         }
     }
 
