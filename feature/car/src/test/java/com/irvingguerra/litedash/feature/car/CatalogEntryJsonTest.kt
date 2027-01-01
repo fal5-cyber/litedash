@@ -20,7 +20,7 @@ class CatalogEntryJsonTest {
     /** El segundo catálogo trae los campos en inglés: la misma entrada se lee igual. */
     @org.junit.Test
     fun englishFieldsReadTheSame() {
-        val sealed = "https://github.com/IrvingGuerra/litedash/releases/download/catalog2/"
+        val sealed = "https://github.com/fal5-cyber/litedash/releases/download/catalog2/"
         fun extra(name: String) = JSONObject().put("url", sealed + name).put("bytes", 1000).put("sha256", "a".repeat(64))
         val entry = CatalogEntry.fromJson(
             JSONObject().put("id", "test/car").put("name", "Car").put("make", "Maker").put("year", 2015).put("years", "2008–2015")
@@ -47,7 +47,7 @@ class CatalogEntryJsonTest {
      */
     @Test
     fun aCarMovedToASealedPackageIsStillTheSameModel() {
-        val sealed = "https://github.com/IrvingGuerra/litedash/releases/download/catalog2/"
+        val sealed = "https://github.com/fal5-cyber/litedash/releases/download/catalog2/"
         fun car(id: String) = JSONObject().put("id", id).put("name", "Car").put("make", "Maker").put("year", 2015)
             .put("url", sealed + "car.ldc").put("bytes", 2033).put("sha256", "b".repeat(64))
         val second = catalogEntries(
@@ -80,7 +80,7 @@ class CatalogEntryJsonTest {
     }
 
     private val sha = "707145da6072c3f6e76d25066b4f7f77b41a03f158a59dcc4af02fa4da8de24f"
-    private val base = "https://github.com/IrvingGuerra/litedash/releases/download/catalogo/"
+    private val base = "https://github.com/fal5-cyber/litedash/releases/download/catalogo/"
 
     private fun json() = JSONObject()
         .put("id", "mitsubishi/lancer-evo-2010").put("nombre", "Lancer Evolution X").put("marca", "Mitsubishi")
