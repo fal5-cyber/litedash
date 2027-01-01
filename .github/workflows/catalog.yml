@@ -1,0 +1,68 @@
+name: Publicar catálogo de autos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar y validar el paquete del Bravo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bravo"
+          gh release download catalogo --repo "$GITHUB_REPOSITORY" \
+            --pattern fael-bravo-litedash.zip --dir "$RUNNER_TEMP/bravo"
+          zip="$RUNNER_TEMP/bravo/fael-bravo-litedash.zip"
+          unzip -t "$zip"
+          entry="$(unzip -Z1 "$zip" | grep -E '(^|/)auto\\.json$' | head -n 1 || true)"
+          if [ -z "$entry" ]; then
+            echo "::error::O pacote não contém auto.json."
+            exit 1
+          fi
+          unzip -p "$zip" "$entry" > "$RUNNER_TEMP/auto.json"
+          bytes="$(stat -c%s "$zip")"
+          sha="$(sha256sum "$zip" | cut -d' ' -f1)"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/catalogo/fael-bravo-litedash.zip"
+
+          jq -e --arg url "$url" --argjson bytes "$bytes" --arg sha "$sha" '
+            def nonempty: type == "string" and length > 0;
+            if ((.id | nonempty)
+                and (.nombre | nonempty)
+                and (.marca | nonempty)
+                and (.autor | nonempty)
+                and (.licencia | nonempty)
+                and ((.anio | tonumber?) != null)
+                and ((.giro | tonumber?) != null)
+                and ((.giro | tonumber) > 0))
+            then {
+              autos: [{
+                id: .id,
+                nombre: .nombre,
+                marca: .marca,
+                anio: (.anio | tonumber),
+                autor: .autor,
+                licencia: .licencia,
+                url: $url,
+                bytes: $bytes,
+                sha256: $sha
+              }]
+            }
+            else error("auto.json não tem os campos obrigatórios ou não possui quadros de giro válidos")
+            end
+          ' "$RUNNER_TEMP/auto.json" > "$RUNNER_TEMP/catalogo.json"
+
+      - name: Publicar catalogo.json no Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload catalogo "$RUNNER_TEMP/catalogo.json" \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Catálogo publicado e ligado ao pacote fael-bravo-litedash.zip." >> "$GITHUB_STEP_SUMMARY"
