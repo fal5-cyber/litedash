@@ -22,7 +22,7 @@ jobs:
             --pattern fael-bravo-litedash.zip --dir "$RUNNER_TEMP/bravo"
           zip="$RUNNER_TEMP/bravo/fael-bravo-litedash.zip"
           unzip -t "$zip"
-          entry="$(unzip -Z1 "$zip" | grep -E '(^|/)auto\\.json$' | head -n 1 || true)"
+          entry="$(unzip -Z1 "$zip" | grep -E '(^|/)auto\.json$' | head -n 1 || true)"
           if [ -z "$entry" ]; then
             echo "::error::O pacote não contém auto.json."
             exit 1
