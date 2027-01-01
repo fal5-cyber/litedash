@@ -1,0 +1,15 @@
+{
+  "cars": [
+    {
+      "id": "fiat-bravo-2013-fael",
+      "name": "Fiat Bravo",
+      "make": "Fiat",
+      "year": 2013,
+      "author": "Fael",
+      "license": "Uso pessoal - material fornecido pelo usuário",
+      "url": "https://github.com/fal5-cyber/litedash/releases/download/catalogo/Fiat_Bravo_LiteDash_24Q.zip",
+      "bytes": 1212614,
+      "sha256": "1f1706ead03fd141c019cf5c2ae7c72a174aa6ec224f3cb4bd87d51be1e7820f"
+    }
+  ]
+}
