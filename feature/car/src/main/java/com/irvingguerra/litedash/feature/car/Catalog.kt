@@ -177,7 +177,7 @@ data class PackageExtra(val url: String, val bytes: Long, val sha256: String) {
 }
 
 /** De dónde salen los archivos de los autos (la release `catalogo`): lo de otro lado que mande el celular no se baja. */
-private const val TRUSTED_FILES = "https://github.com/IrvingGuerra/litedash/releases/download/"
+private const val TRUSTED_FILES = "https://github.com/fal5-cyber/litedash/releases/download/"
 
 /** Con qué contesta el servidor de los paquetes cerrados cuando no reconoce a esta APK (403) o a sus llaves (410). */
 private val SEALED_REFUSALS = setOf(403, 410)
